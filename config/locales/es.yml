@@ -80,3 +80,24 @@ es:
           attributes:
             image:
               blank: 'es obligatoria'
+
+  devise:
+    sessions:
+      new:
+        title: 'Iniciar sesión'
+        submit: 'Entrar'
+      create:
+        signed_in: 'Sesión iniciada exitosamente.'
+    passwords:
+      new:
+        title: 'Restablecer contraseña'
+        submit: 'Enviar instrucciones'
+      edit:
+        title: 'Restablecer contraseña'
+        submit: 'Actualizar contraseña'
+    registrations:
+      new:
+        title: 'Crear cuenta'
+        submit: 'Crear cuenta'
+      create:
+        signed_in: 'Cuenta creada y sesión iniciada exitosamente.'
