@@ -1,0 +1,25 @@
+es:
+  categories:
+    index:
+      title: 'Lista de Categorías'
+      subtitle: 'Gestión de categorías de productos'
+      new: 'Nueva Categoría'
+    new:
+      title: 'Nueva Categoría'
+      submit: 'Guardar Categoría'
+    edit:
+      title: 'Editar Categoría'
+      submit: 'Actualizar Categoría'
+    show:
+      title: 'Detalle de Categoría'
+      back: 'Volver a la lista'
+      edit: 'Editar'
+    create: 'Categoría creada exitosamente'
+    update: 'Categoría actualizada exitosamente'
+    destroy: 'Categoría eliminada'
+    destroy_confirmation: '¿Estás seguro de eliminar esta categoría?'
+    attributes:
+      name: 'Nombre'
+      description: 'Descripción'
+      image: 'Imagen'
+      actions: 'Acciones'

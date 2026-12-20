@@ -1,0 +1,20 @@
+<h1 class="h4 mb-4"><%= t('.title') %></h1>
+
+<div class="card border-0 shadow-sm">
+  <div class="card-body">
+    <dl class="row mb-0">
+      <dt class="col-sm-3"><%= t('categories.attributes.name') %></dt>
+      <dd class="col-sm-9"><%= @category.name %></dd>
+
+      <dt class="col-sm-3"><%= t('categories.attributes.description') %></dt>
+      <dd class="col-sm-9"><%= @category.description %></dd>
+
+      <dt class="col-sm-3"><%= t('categories.attributes.image') %></dt>
+      <dd class="col-sm-9"><span class="badge text-bg-secondary"><%= @category.image %></span></dd>
+    </dl>
+  </div>
+  <div class="card-footer bg-white d-flex gap-2">
+    <%= link_to t('.edit'), edit_category_path(@category), class: "btn btn-sm btn-primary" %>
+    <%= link_to t('.back'), categories_path, class: "btn btn-sm btn-outline-secondary" %>
+  </div>
+</div>

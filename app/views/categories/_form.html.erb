@@ -1,0 +1,31 @@
+<%= form_with(model: category) do |f| %>
+  <% if category.errors.any? %>
+    <div class="alert alert-danger">
+      <ul class="mb-0">
+        <% category.errors.full_messages.each do |message| %>
+          <li><%= message %></li>
+        <% end %>
+      </ul>
+    </div>
+  <% end %>
+
+  <div class="mb-3">
+    <%= f.label :name, t('categories.attributes.name'), class: "form-label" %>
+    <%= f.text_field :name, class: "form-control" %>
+  </div>
+
+  <div class="mb-3">
+    <%= f.label :description, t('categories.attributes.description'), class: "form-label" %>
+    <%= f.text_area :description, rows: 3, class: "form-control" %>
+  </div>
+
+  <div class="mb-3">
+    <%= f.label :image, t('categories.attributes.image'), class: "form-label" %>
+    <%= f.text_field :image, class: "form-control", placeholder: "ej: cerveza.png" %>
+  </div>
+
+  <div class="d-flex gap-2">
+    <%= f.submit yield(:submit_label), class: "btn btn-primary" %>
+    <%= link_to t('categories.show.back'), categories_path, class: "btn btn-outline-secondary" %>
+  </div>
+<% end %>
