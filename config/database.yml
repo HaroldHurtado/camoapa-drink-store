@@ -9,3 +9,8 @@ development:
   username: <%= ENV.fetch("POSTGRES_USER", "camoapadrinkstore_user") %>
   password: <%= ENV.fetch("POSTGRES_PASSWORD", "") %>
   database: <%= ENV.fetch("POSTGRES_DB", "camoapadrinkstore") %>
+
+# En Render la conexión viene en DATABASE_URL
+production:
+  <<: *default
+  url: <%= ENV["DATABASE_URL"] %>
