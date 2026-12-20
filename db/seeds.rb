@@ -62,5 +62,4 @@ if Product.none?
 end
 
 # Usuario administrador para Devise (usado en pruebas)
-# La contraseña 'password' se encriptará automáticamente por Devise
-User.create!(email: 'admin@test.com', password: 'password', password_confirmation: 'password') if User.none?
+User.create!(email: 'admin@test.com', password: 'password', password_confirmation: 'password')
