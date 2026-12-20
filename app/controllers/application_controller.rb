@@ -3,20 +3,10 @@ class ApplicationController < ActionController::Base
   # excepto en las pantallas propias de Devise (login, registro, etc.)
   before_action :authenticate_user!, unless: :devise_controller?
 
-  def index
-    @stats = {
-      total_users: User.count,
-      new_today: User.where("created_at >= ?", Time.zone.today.beginning_of_day).count,
-      last_signup: User.maximum(:created_at)&.strftime("%d/%m/%Y %H:%M") || "—"
-    }
+  private
 
-    @users = User.order(created_at: :desc).limit(50).map do |user|
-      {
-        id: user.id,
-        email: user.email,
-        name: user.name,
-        created_at: user.created_at.strftime("%d/%m/%Y %H:%M")
-      }
-    end
+  # Después de iniciar sesión, mostrar la lista de productos
+  def after_sign_in_path_for(resource)
+    products_path
   end
 end

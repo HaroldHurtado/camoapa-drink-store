@@ -7,5 +7,6 @@ Rails.application.routes.draw do
   # CRUD completo de productos
   resources :products
 
-  root "application#index"
+  # Página principal: lista de productos
+  root "products#index"
 end
