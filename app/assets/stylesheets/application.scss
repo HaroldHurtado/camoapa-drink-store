@@ -1,0 +1,17 @@
+@import "bootstrap";
+
+// Shell del backoffice
+.backoffice-sidebar {
+  width: 260px;
+}
+
+@media (max-width: 767.98px) {
+  .backoffice-sidebar {
+    width: 100%;
+  }
+}
+
+// Tarjeta centrada para login / registro
+.auth-card {
+  max-width: 420px;
+}

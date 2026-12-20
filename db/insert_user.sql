@@ -1,0 +1,1 @@
+INSERT INTO users (email, encrypted_password, created_at, updated_at) VALUES ('admin@test.com', '$2a$12$KubTTjtP7C/74apU64bcdeSlU5AHgDk0VWTntvWHLvvaaDWSznUc.', NOW(), NOW());

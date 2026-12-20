@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="es">
+  <head>
+    <meta charset="utf-8">
+    <title>CamoapaDrinkStore - Backoffice</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <%= csrf_meta_tags %>
+    <%= csp_meta_tag %>
+
+    <%= stylesheet_link_tag "application", media: "all" %>
+    <%= javascript_include_tag "application" %>
+  </head>
+
+  <body class="bg-body-tertiary">
+    <% if user_signed_in? %>
+      <div class="d-flex flex-column flex-md-row min-vh-100">
+        <aside class="backoffice-sidebar bg-dark text-white d-flex flex-column flex-shrink-0 p-3">
+          <a href="/" class="d-flex align-items-center mb-3 text-white text-decoration-none fs-5 fw-semibold">
+            <span class="me-2">🥤</span> CamoapaDrinkStore
+          </a>
+          <hr class="mt-0">
+
+          <ul class="nav nav-pills flex-column mb-auto">
+            <li class="nav-item">
+              <a href="/" class="nav-link text-white active" aria-current="page">Dashboard</a>
+            </li>
+            <li class="nav-item">
+              <a href="#users" class="nav-link text-white-50">Usuarios</a>
+            </li>
+          </ul>
+
+          <hr>
+          <div class="small text-white-50 mb-2 text-truncate"><%= current_user.email %></div>
+          <%= button_to "Cerrar sesión", destroy_user_session_path, method: :delete, class: "btn btn-outline-light btn-sm w-100" %>
+        </aside>
+
+        <div class="flex-grow-1 d-flex flex-column">
+          <header class="backoffice-topbar bg-white border-bottom px-4 py-3 d-flex justify-content-between align-items-center">
+            <h1 class="h5 mb-0">Panel de administración</h1>
+            <span class="text-muted small d-none d-sm-inline"><%= current_user.email %></span>
+          </header>
+
+          <main class="p-4">
+            <% if (alert = flash[:alert]) %>
+              <div class="alert alert-danger" role="alert"><%= alert %></div>
+            <% end %>
+            <% if (notice = flash[:notice]) %>
+              <div class="alert alert-success" role="status"><%= notice %></div>
+            <% end %>
+
+            <%= yield %>
+          </main>
+        </div>
+      </div>
+    <% else %>
+      <div class="min-vh-100 d-flex align-items-center justify-content-center px-3">
+        <div class="auth-card w-100">
+          <% if (alert = flash[:alert]) %>
+            <div class="alert alert-danger" role="alert"><%= alert %></div>
+          <% end %>
+          <% if (notice = flash[:notice]) %>
+            <div class="alert alert-success" role="status"><%= notice %></div>
+          <% end %>
+
+          <%= yield %>
+        </div>
+      </div>
+    <% end %>
+  </body>
+</html>

@@ -1,0 +1,2 @@
+#!/usr/bin/env ruby
+load "/Users/haroldhurtado/.rbenv/versions/3.4.13/lib/ruby/gems/3.4.0/gems/railties-8.0.0/exe/rails"

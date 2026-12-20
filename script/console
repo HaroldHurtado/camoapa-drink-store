@@ -1,0 +1,4 @@
+#!/usr/bin/env ruby
+# Carga el entorno Rails directamente
+require_relative '/Users/haroldhurtado/Desktop/ProjectUpdateIA/CamoapaDrinkStore/config/environment'
+IRB.start

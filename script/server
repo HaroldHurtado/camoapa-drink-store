@@ -1,0 +1,4 @@
+#!/usr/bin/env ruby
+# Carga el application Rails directamente
+require_relative '/Users/haroldhurtado/Desktop/ProjectUpdateIA/CamoapaDrinkStore/config/application'
+system("rackup -p 3000 -E development")
