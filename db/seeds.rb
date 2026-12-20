@@ -62,8 +62,8 @@ if Product.none?
 end
 
 # Usuario administrador para Devise (usado en pruebas)
-# Usamos find_or_create_by para que sea idempotente
-User.find_or_create_by(email: 'admin@test.com') do |user|
-  user.password = 'password'
-  user.password_confirmation = 'password'
-end
+# Siempre establecemos la contraseña, aún si el usuario ya existe
+user = User.find_or_create_by(email: 'admin@test.com')
+user.password = 'password'
+user.password_confirmation = 'password'
+user.save!
