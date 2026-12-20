@@ -17,6 +17,10 @@
 # Precompiled assets
 /public/assets/
 
+# Uploaded files (Active Storage)
+/storage/*
+!/storage/.keep
+
 # Node
 /node_modules/
 

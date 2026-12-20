@@ -23,3 +23,60 @@ es:
       description: 'Descripción'
       image: 'Imagen'
       actions: 'Acciones'
+
+  products:
+    index:
+      title: 'Lista de Productos'
+      subtitle: 'Productos disponibles en la tienda'
+      new: 'Nuevo Producto'
+    new:
+      title: 'Nuevo Producto'
+      submit: 'Guardar Producto'
+    edit:
+      title: 'Editar Producto'
+      submit: 'Actualizar Producto'
+    show:
+      title: 'Detalle de Producto'
+      back: 'Volver a la lista'
+      edit: 'Editar'
+    create: 'Producto creado exitosamente'
+    update: 'Producto actualizado exitosamente'
+    destroy: 'Producto eliminado'
+    destroy_confirmation: '¿Estás seguro de eliminar este producto?'
+    attributes:
+      name: 'Nombre'
+      description: 'Descripción'
+      price: 'Precio'
+      category: 'Categoría'
+      image: 'Imagen'
+      active: 'Activo'
+      actions: 'Acciones'
+
+  errors:
+    format: '%{attribute} %{message}'
+
+  activerecord:
+    models:
+      product: 'Producto'
+      category: 'Categoría'
+      user: 'Usuario'
+    attributes:
+      product:
+        name: 'Nombre'
+        description: 'Descripción'
+        price: 'Precio'
+        category: 'Categoría'
+        image: 'Imagen'
+        active: 'Activo'
+      category:
+        name: 'Nombre'
+        description: 'Descripción'
+        image: 'Imagen'
+    errors:
+      messages:
+        record_invalid: 'La validación falló: %{errors}'
+      models:
+        product:
+          attributes:
+            image:
+              blank: 'es obligatoria'

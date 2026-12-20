@@ -1,0 +1,43 @@
+<h1 class="h4 mb-4"><%= t('.title') %></h1>
+
+<div class="card border-0 shadow-sm">
+  <div class="card-body">
+    <div class="row g-4">
+      <div class="col-md-4">
+        <% if @product.image.attached? %>
+          <%= image_tag url_for(@product.image), class: "img-fluid rounded shadow-sm", alt: @product.name %>
+        <% else %>
+          <div class="bg-light rounded d-flex align-items-center justify-content-center text-muted" style="height: 200px;">Sin imagen</div>
+        <% end %>
+      </div>
+      <div class="col-md-8">
+        <dl class="row mb-0">
+          <dt class="col-sm-4"><%= t('products.attributes.name') %></dt>
+          <dd class="col-sm-8"><%= @product.name %></dd>
+
+          <dt class="col-sm-4"><%= t('products.attributes.description') %></dt>
+          <dd class="col-sm-8"><%= @product.description %></dd>
+
+          <dt class="col-sm-4"><%= t('products.attributes.price') %></dt>
+          <dd class="col-sm-8">C$ <%= number_with_precision(@product.price, precision: 2) %></dd>
+
+          <dt class="col-sm-4"><%= t('products.attributes.category') %></dt>
+          <dd class="col-sm-8"><span class="badge text-bg-secondary"><%= @product.category.name %></span></dd>
+
+          <dt class="col-sm-4"><%= t('products.attributes.active') %></dt>
+          <dd class="col-sm-8">
+            <% if @product.active? %>
+              <span class="badge text-bg-success">Activo</span>
+            <% else %>
+              <span class="badge text-bg-danger">Inactivo</span>
+            <% end %>
+          </dd>
+        </dl>
+      </div>
+    </div>
+  </div>
+  <div class="card-footer bg-white d-flex gap-2">
+    <%= link_to t('.edit'), edit_product_path(@product), class: "btn btn-sm btn-primary" %>
+    <%= link_to t('.back'), products_path, class: "btn btn-sm btn-outline-secondary" %>
+  </div>
+</div>
